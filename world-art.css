@@ -1,0 +1,13 @@
+/* All selectors are confined to the new illustration surface. */
+.world-art { display:block; width:100%; height:auto; overflow:visible; isolation:isolate; }
+.world-art text { font-weight:500; }
+.world-art-terrain { filter:drop-shadow(0 2px 0 rgb(255 255 240 / 30%)); }
+.world-art-frame { position:relative; min-width:0; border-radius:28px; overflow:hidden; background:#e7f1e9; }
+.world-art-frame .world-art { user-select:none; pointer-events:none; }
+.world-art-preview { border-radius:20px; overflow:hidden; background:#fff8e9; }
+.world-art-preview .world-art { aspect-ratio:11 / 7; }
+.world-home .turtle,.world-scene .turtle {filter:drop-shadow(1px 2px 0 #796d5120);}
+.world-home .world-art,.world-scene .world-art {filter:drop-shadow(0 1px 0 #93826112);}
+@media (prefers-reduced-motion: reduce) {
+  .world-art, .world-art *, .world-art-frame, .world-art-preview { animation:none !important; transition:none !important; }
+}

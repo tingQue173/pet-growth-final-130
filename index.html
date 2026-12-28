@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fffaf3" />
+    <title>宠物成长乐园 · 最终版｜十级成长与家庭打卡</title>
+    <meta name="description" content="宠物成长乐园 1.3.0 最终网页版：五种伙伴、十级形态、家庭任务打卡和成长图鉴。进度保存在当前浏览器，可导出备份。" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="adventure.css" />
+    <link rel="stylesheet" href="playbooks.css" />
+    <link rel="stylesheet" href="experience.css" />
+    <link rel="stylesheet" href="world-art.css" />
+    <link rel="stylesheet" href="world-scenes.css" />
+    <link rel="stylesheet" href="world.css" />
+    <link rel="stylesheet" href="growth.css" />
+    <link rel="stylesheet" href="battle.css" />
+    <link rel="stylesheet" href="pet-home.css" />
+  </head>
+  <body class="pet-refresh">
+    <a class="skip-to-content" href="#appContent">跳到主要内容</a>
+    <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8h18v5H3Zm2 5v8h14v-8M12 8v13"/><path d="M12 8C4 9 3 1 8 3c3 1 4 5 4 5Zm0 0c8 1 9-7 4-5-3 1-4 5-4 5Z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.6l6.2-.9Z"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3C8 2 1 9 5 16c7 5 15-2 15-13ZM3 21 15 9"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20 5c-3-3-6-1-8 1-2-2-5-4-8-1-6 6 8 15 8 15S26 11 20 5Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5C8 2 5 3 3 4v16c3-2 6-1 9 1 3-2 6-3 9-1V4c-2-1-5-2-9 1Zm0 0v16"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4ZM15 8c3 3 3 5 0 8m3-11c5 5 5 9 0 14"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4Zm5 5 5 6m0-6-5 6"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/></symbol>
+    </defs></svg>
+    <div class="app-shell">
+      <header class="pet-app-header">
+        <a class="brand pet-app-brand" href="#" data-page-link="overview" aria-label="返回宠物小院">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44"><rect x="2" y="2" width="44" height="44" rx="15" fill="#ffce68"/><ellipse cx="24" cy="30" rx="11" ry="9" fill="#fffaf0"/><ellipse cx="12" cy="20" rx="5" ry="6" fill="#fffaf0" transform="rotate(-25 12 20)"/><ellipse cx="23" cy="14" rx="5" ry="6" fill="#fffaf0"/><ellipse cx="35" cy="20" rx="5" ry="6" fill="#fffaf0" transform="rotate(25 35 20)"/></svg></span>
+          <span><strong>宠物成长乐园</strong><small>每一件小事，都有大大的回应</small></span>
+        </a>
+        <nav class="main-nav" aria-label="主导航">
+          <button class="nav-item active" data-page="overview" aria-label="宠物小院"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>宠物小院</span></button>
+          <button class="nav-item" data-page="tasks" aria-label="今日任务"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span>今日任务</span><b id="navTaskCount">0</b></button>
+        </nav>
+        <div class="pet-header-tools">
+          <button class="icon-button" id="soundBtn" title="声音开关" aria-label="关闭声音"></button>
+          <button class="pet-parent-entry" id="petParentBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>家长区</button>
+        </div>
+        <div hidden><div id="miniCalendar"></div><span id="maintenanceNote"></span></div>
+      </header>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="todayText"></p>
+            <h1 id="pageTitle">欢迎回家，小小探险家</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="sync-status" id="syncStatusBtn" type="button" aria-label="查看存档与备份"><span class="sync-status-dot"></span><span id="syncStatusText">本机存档</span></button>
+            <button class="score-button" data-open-modal="score"><svg class="icon"><use href="#i-leaf"/></svg> 加分 / 扣分</button>
+          </div>
+        </header>
+
+        <div id="saveWarning" class="save-warning" role="alert" hidden>浏览器暂时无法保存这次更改。请保持页面打开，先导出当前进度备份。<button id="saveWarningButton" type="button">打开备份</button></div>
+        <section id="appContent" tabindex="-1"></section>
+        <footer class="site-footer">宠物成长乐园 <span>✦</span> 做一件小事，长大一点点。<div class="release-meta"><small id="releaseVersion"></small><a class="release-help" href="family-guide.html" target="_blank" rel="noopener">家庭使用帮助（新标签页）</a></div></footer>
+      </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+    <div id="battleLiveFeedback" class="battle-live-reader" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="petHomeLive" class="battle-live-reader" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+    <div id="syncHost"></div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" data-close-modal aria-label="关闭">×</button>
+        <div id="modalContent"></div>
+      </section>
+    </div>
+
+    <script src="web-edition.js"></script>
+    <script src="demo-mode.js"></script>
+    <script src="island.js"></script>
+    <script src="pets.js"></script>
+    <script src="family.js"></script>
+    <script src="adventure.js"></script>
+    <script src="child-plans.js"></script>
+    <script src="parent-plans.js"></script>
+    <script src="playbooks.js"></script>
+    <script src="tutorial-art.js"></script>
+    <script src="battle-model.js"></script>
+    <script src="battle-archive.js"></script>
+    <script src="battle-store.js"></script>
+    <script src="backups.js"></script>
+    <script src="parent-guard.js"></script>
+    <script src="experience.js"></script>
+    <script src="creation-model.js"></script>
+    <script src="growth-model.js"></script>
+    <script src="world-art.js"></script>
+    <script src="world-store.js"></script>
+    <script src="scene-compose.js"></script>
+    <script src="scene-build.js"></script>
+    <script src="scene-explore.js"></script>
+    <script src="world-scenes.js"></script>
+    <script src="growth-view.js"></script>
+    <script src="battle-view.js"></script>
+    <script src="world-view.js"></script>
+    <script src="pet-home.js"></script>
+    <script src="app.js"></script>
+    <script src="sync.js"></script>
+    <script src="release-info.js"></script>
+    <script src="release-ui.js"></script>
+  </body>
+</html>
